@@ -1,0 +1,43 @@
+=== HorizontalPodAutoscaler insuretech-app (итог) ===
+NAME             REFERENCE                   TARGETS           MINPODS   MAXPODS   REPLICAS   AGE
+insuretech-app   Deployment/insuretech-app   memory: 49%/80%   1         10        2          54m
+
+=== Deployment replicas ===
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+insuretech-app   2/2     2            2           54m
+
+=== Pods ===
+NAME                              READY   STATUS    RESTARTS   AGE   IP              NODE       NOMINATED NODE   READINESS GATES
+insuretech-app-69f8796f9f-bcddh   1/1     Running   0          36m   10.244.120.82   minikube   <none>           <none>
+insuretech-app-69f8796f9f-blhc9   1/1     Running   0          37m   10.244.120.80   minikube   <none>           <none>
+
+=== kubectl top (утилизация памяти) ===
+NAME                              CPU(cores)   MEMORY(bytes)   
+insuretech-app-69f8796f9f-bcddh   1m           10Mi            
+insuretech-app-69f8796f9f-blhc9   1m           9Mi             
+
+=== События масштабирования HPA (полная динамика) ===
+LAST SEEN   TYPE      REASON                         OBJECT                                   MESSAGE
+54m         Normal    ScalingReplicaSet              deployment/insuretech-app                Scaled up replica set insuretech-app-9b979cc4 from 0 to 1
+48m         Normal    ScalingReplicaSet              deployment/insuretech-app                Scaled up replica set insuretech-app-5d99cf76dc from 0 to 1
+48m         Normal    ScalingReplicaSet              deployment/insuretech-app                Scaled down replica set insuretech-app-9b979cc4 from 1 to 0
+44m         Normal    ScalingReplicaSet              deployment/insuretech-app                Scaled up replica set insuretech-app-68bbd8d94d from 0 to 1
+44m         Normal    ScalingReplicaSet              deployment/insuretech-app                Scaled down replica set insuretech-app-5d99cf76dc from 1 to 0
+44m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/insuretech-app   failed to get memory utilization: did not receive metrics for targeted pods (pods might be unready)
+44m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/insuretech-app   invalid metrics (1 invalid out of 1), first error is: failed to get memory resource metric value: failed to get memory utilization: did not receive metrics for targeted pods (pods might be unready)
+38m         Normal    SuccessfulRescale              horizontalpodautoscaler/insuretech-app   New size: 2; reason: memory resource utilization (percentage of request) above target
+38m         Normal    ScalingReplicaSet              deployment/insuretech-app                Scaled up replica set insuretech-app-68bbd8d94d from 1 to 2
+37m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/insuretech-app   invalid metrics (1 invalid out of 1), first error is: failed to get memory resource metric value: failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+37m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/insuretech-app   failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+37m         Normal    ScalingReplicaSet              deployment/insuretech-app                Scaled up replica set insuretech-app-69f8796f9f from 0 to 1
+36m         Normal    ScalingReplicaSet              deployment/insuretech-app                Scaled down replica set insuretech-app-68bbd8d94d from 2 to 1
+36m         Normal    ScalingReplicaSet              deployment/insuretech-app                Scaled up replica set insuretech-app-69f8796f9f from 1 to 2
+36m         Normal    SuccessfulRescale              horizontalpodautoscaler/insuretech-app   New size: 4; reason: memory resource utilization (percentage of request) above target
+35m         Normal    SuccessfulRescale              horizontalpodautoscaler/insuretech-app   New size: 5; reason: memory resource utilization (percentage of request) above target
+28m         Normal    SuccessfulRescale              horizontalpodautoscaler/insuretech-app   New size: 3; reason: All metrics below target
+23m         Normal    ScalingReplicaSet              deployment/insuretech-app                (combined from similar events): Scaled down replica set insuretech-app-69f8796f9f from 3 to 2
+23m         Normal    SuccessfulRescale              horizontalpodautoscaler/insuretech-app   New size: 2; reason: All metrics below target
+
+=== Цепочка масштабирования ===
+вверх (под нагрузкой): 1 -> 2 -> 4 -> 5  (memory above target)
+вниз (после снятия):    5 -> 3 -> 2     (All metrics below target)

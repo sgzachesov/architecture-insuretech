@@ -1,0 +1,22 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: insuretech-app
+  labels:
+    app: insuretech-app
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: insuretech-app
+  # Оптимальный уровень утилизации памяти — 80% (по заданию)
+  minReplicas: 1
+  # Максимальное количество реплик — 10 (по заданию)
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
