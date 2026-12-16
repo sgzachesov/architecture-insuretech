@@ -36,7 +36,9 @@ Concurrency генератора подобрана так, чтобы утил�
 ## Доказательства
 
 - `screenshots/hpa-scale-log.txt` — срез `kubectl` (HPA, Deployment, поды, `kubectl top`, события масштабирования).
-- Скриншоты дашборда Minikube — `screenshots/`.
+- `screenshots/hpa-full-dump.yaml` — полный дамп HPA (текущие/целевые метрики).
+- `screenshots/dashboard-deployments.png` — скриншот дашборда Minikube (Workloads → Deployments: `insuretech-app 2 / 2`).
+- `screenshots/dashboard-pods.png` — скриншот дашборда Minikube (Workloads → Pods: оба пода `Running`, 0 рестартов, ~11 MiB).
 
 ## Вывод
 

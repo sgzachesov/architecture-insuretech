@@ -62,5 +62,5 @@ minikube dashboard
 
 - Динамика реплик 1 → 2 → 4 → 5 под нагрузкой и 5 → 3 → 2 после её снятия — в `screenshots/hpa-scale-log.txt`.
 - Полный дамп HPA с текущими/целевыми метриками — `screenshots/hpa-full-dump.yaml`.
-- Скриншоты дашборда (если доступен) — `screenshots/`.
+- Скриншоты дашборда Minikube — `screenshots/dashboard-deployments.png`, `screenshots/dashboard-pods.png`.
 - Итоговая сводка — в `RESULT.md`.
