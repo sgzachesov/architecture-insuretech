@@ -17,7 +17,10 @@ spec:
     spec:
       containers:
         - name: app
-          image: insuretech-test-app:v1
+          # Официальный образ тестового приложения из задания:
+          # https://github.com/yandex-praktikum/scaletestapp (ghcr.io/yandex-praktikum/scaletestapp:latest)
+          # Собран локально из исходников репозитория (registry требует аутентификацию для pull).
+          image: scaletestapp:v1
           ports:
             - containerPort: 8080
               name: http

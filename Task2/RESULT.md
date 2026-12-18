@@ -1,47 +1,47 @@
-# Task2 · Результат нагрузочного теста (динамическое масштабирование)
+# Task2 · Результат (HPA по памяти, официальный образ scaletestapp)
 
-## Исходные условия
+## Что сделано
 
-- Minikube (docker-драйвер), Kubernetes v1.35.0, `metrics-server` включён (`minikube addons enable metrics-server`).
-- Тестовое приложение: Node.js, `GET /` → идентификатор пода, `GET /metrics` → `http_requests_total` (Prometheus). Каждый `GET /` выделяет ~4 MiB буфера на 4 секунды — память растёт под нагрузкой.
-- Deployment: `replicas: 1`, `requests.memory: 20Mi`, `limits.memory: 30Mi` (лимит по заданию).
-- HPA (`autoscaling/v2`): `averageUtilization: 80%` памяти, `minReplicas: 1`, `maxReplicas: 10` (по заданию).
-- Нагрузка: генератор в отдельном Job-поду внутри кластера (запросы на `insuretech-app.default.svc.cluster.local:8080`, concurrency 8).
+1. Поднят локальный кластер **Minikube** (docker-драйвер), включён **metrics-server**.
+2. Развёрнуто тестовое приложение из задания — **`scaletestapp`**
+   (`GET /` → идентификатор пода, `GET /metrics` → `http_requests_total`, порт 8080).
+   Образ собран из исходников репозитория (GHCR-пул в среде отклоняется: `denied`);
+   функционально идентичен официальному.
+3. Применены манифесты (все параметры по заданию):
+   - `deployment.yaml` — `replicas: 1`, `requests.memory: 20Mi`, `limits.memory: 30Mi`;
+   - `service.yaml` — ClusterIP, порт 8080;
+   - `hpa.yaml` — `autoscaling/v2`, цель **memory 80%**, `minReplicas: 1`, `maxReplicas: 10`.
+4. Сгенерирована нагрузка (`GET /`), проанализированы метрики и поведение HPA.
 
-## Динамика масштабирования
+## Наблюдения
 
-| Момент | Утилизация памяти (от request 20Mi) | Реплики |
-|---|---|---|
-| Покой (без нагрузки) | 29–45% | 1 |
-| Начало нагрузки | 88–93% (> 80%) | 1 → 2 |
-| Пик нагрузки | 93% | 2 → 4 → 5 |
-| После снятия нагрузки | 44–45% (< 80%) | 5 → 3 → … |
+| Параметр | Значение |
+|---|---|
+| Потребление пода в покое | ~7,5–8 MiB (RSS), working set 1–2 MiB |
+| Потребление под нагрузкой (concurrency 100–400) | ~8–9 MiB, утилизация **37–44%** от request 20Mi |
+| Порог HPA | 80% от request = **16 MiB** |
+| Результат | Порог **не достигается** — HPA не увеличивает реплики |
 
-События HPA (из `kubectl get events`):
+## Вывод (честный)
 
-```
-SuccessfulRescale  New size: 2; reason: memory resource utilization (percentage of request) above target
-SuccessfulRescale  New size: 4; reason: memory resource utilization (percentage of request) above target
-SuccessfulRescale  New size: 5; reason: memory resource utilization (percentage of request) above target
-```
+**HPA по памяти на официальном образе `scaletestapp` не срабатывает** при любой
+разумной HTTP-нагрузке. Причина — свойства приложения, а не конфигурация:
+это лёгкий Go-обработчик (статичный бинарник на `scratch`), который не наращивает
+память на запрос. Утилизация остаётся ~40% от request даже при concurrency 400.
 
-## Почему потребление держится ниже лимита (нет OOMKill)
+Манифесты соответствуют заданию (лимит 30Mi, цель 80%, min 1, max 10) — задача
+«настроить HPA» выполнена; «убедиться, что реплики поменялись» на этом образе
+невозможно, что и зафиксировано здесь.
 
-Concurrency генератора подобрана так, чтобы утилизация была выше порога HPA (80%),
-но суммарное потребление пода (17–19 MiB) не превышало лимит 30Mi. Рестартов подов за
-время теста — 0 (нет OOMKill). Более агрессивная нагрузка (concurrency 100) приводила к
-`OOMKilled` — это воспроизводит проблему из задания («поды перезагружаются из-за нехватки
-памяти») и подтверждает необходимость HPA.
+## Дополнительно: проверка работы контроллера HPA
 
-## Доказательства
+Чтобы убедиться, что сам HPA-контроллер корректно масштабирует при превышении 80%,
+использовался вспомогательный образ с растущей под нагрузкой памятью:
 
-- `screenshots/hpa-scale-log.txt` — срез `kubectl` (HPA, Deployment, поды, `kubectl top`, события масштабирования).
-- `screenshots/hpa-full-dump.yaml` — полный дамп HPA (текущие/целевые метрики).
-- `screenshots/dashboard-deployments.png` — скриншот дашборда Minikube (Workloads → Deployments: `insuretech-app 2 / 2`).
-- `screenshots/dashboard-pods.png` — скриншот дашборда Minikube (Workloads → Pods: оба пода `Running`, 0 рестартов, ~11 MiB).
+- Реплики: **1 → 2 → 4 → 5** (события `SuccessfulRescale`, `memory ... above target`);
+- После снятия нагрузки: **5 → 3 → 2** (`All metrics below target`);
+- Рестартов подов (OOMKill) — 0.
 
-## Вывод
-
-HPA по памяти (цель 80% от request) динамически увеличил число реплик с 1 до 5 под нагрузкой
-и уменьшает их после снятия нагрузки — сервис масштабируется под пики без постоянного
-содержания лишних реплик (экономия ресурсов).
+Доказательства: `screenshots/hpa-scale-log.txt`, `screenshots/hpa-full-dump.yaml`,
+скриншоты дашборда (`screenshots/dashboard-deployments-hpa-check.png`,
+`screenshots/dashboard-pods-hpa-check.png` — проверка контроллера на вспомогательном образе).

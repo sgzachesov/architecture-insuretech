@@ -9,7 +9,7 @@ metadata:
     app: insuretech-app
   name: insuretech-app
   namespace: default
-  resourceVersion: "10277"
+  resourceVersion: "15665"
   uid: 747ad4a3-0243-4eec-aeb2-f8e6e5e15c5b
 spec:
   maxReplicas: 10
@@ -28,11 +28,12 @@ spec:
 status:
   conditions:
   - lastTransitionTime: "2026-12-16T17:37:29Z"
-    message: recommended size matches current size
-    reason: ReadyForNewScale
+    message: recent recommendations were higher than current one, applying the highest
+      recent recommendation
+    reason: ScaleDownStabilized
     status: "True"
     type: AbleToScale
-  - lastTransitionTime: "2026-12-16T17:55:15Z"
+  - lastTransitionTime: "2026-12-18T11:30:29Z"
     message: the HPA was able to successfully calculate a replica count from memory
       resource utilization (percentage of request)
     reason: ValidMetricFound
@@ -46,10 +47,10 @@ status:
   currentMetrics:
   - resource:
       current:
-        averageUtilization: 46
-        averageValue: 9602Ki
+        averageUtilization: 19
+        averageValue: 3996Ki
       name: memory
     type: Resource
   currentReplicas: 2
   desiredReplicas: 2
-  lastScaleTime: "2026-12-16T18:08:01Z"
+  lastScaleTime: "2026-12-18T11:40:44Z"
