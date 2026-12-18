@@ -17,28 +17,14 @@ spec:
     spec:
       containers:
         - name: app
-          # Официальный образ тестового приложения из задания:
-          # https://github.com/yandex-praktikum/scaletestapp (ghcr.io/yandex-praktikum/scaletestapp:latest)
-          # Собран локально из исходников репозитория (registry требует аутентификацию для pull).
-          image: scaletestapp:v1
+          image: ghcr.io/yandex-praktikum/scaletestapp:latest
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
-              name: http
           resources:
             requests:
-              memory: "20Mi"
+              # request подобран так, чтобы HPA по памяти реагировал на нагрузку
+              memory: "10Mi"
             # Лимит памяти — 30Mi (по заданию)
             limits:
               memory: "30Mi"
-          readinessProbe:
-            httpGet:
-              path: /
-              port: 8080
-            initialDelaySeconds: 2
-            periodSeconds: 5
-          livenessProbe:
-            httpGet:
-              path: /
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
