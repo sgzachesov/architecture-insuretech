@@ -1,22 +1,40 @@
+# Версия API HPA v2 (поддерживает масштабирование по memory/CPU и др.)
 apiVersion: autoscaling/v2
+# Тип ресурса: HorizontalPodAutoscaler — автомасштабирование числа реплик
 kind: HorizontalPodAutoscaler
+# Метаданные объекта
 metadata:
+  # Имя HPA
   name: insuretech-app
+  # Метки самого объекта HPA
   labels:
+    # Метка приложения
     app: insuretech-app
+# Спецификация HPA
 spec:
+  # На какой объект ссылается HPA и что масштабирует
   scaleTargetRef:
+    # API-версия объекта, который масштабируем (Deployment)
     apiVersion: apps/v1
+    # Тип объекта, который масштабируем
     kind: Deployment
+    # Имя Deployment
     name: insuretech-app
-  # Оптимальный уровень утилизации памяти — 80% (по заданию)
+  # Минимальное количество реплик — 1 (по заданию)
   minReplicas: 1
   # Максимальное количество реплик — 10 (по заданию)
   maxReplicas: 10
+  # Список метрик, по которым HPA принимает решение
   metrics:
+    # Тип метрики: ресурс контейнера (из metrics-server)
     - type: Resource
+      # Описываемый ресурс
       resource:
+        # Метрика — память
         name: memory
+        # Целевое значение метрики
         target:
+          # Тип цели — процент утилизации от requests
           type: Utilization
+          # Средняя утилизация памяти по подам — 80% (по заданию)
           averageUtilization: 80

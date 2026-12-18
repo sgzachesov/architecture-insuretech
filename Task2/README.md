@@ -12,17 +12,20 @@
 
 ## Требования
 
-- Docker
-- Minikube
-- kubectl
-- Python + Locust (опционально, для нагрузки)
+- Docker — среда для запуска Minikube
+- Minikube — локальный кластер Kubernetes
+- kubectl — CLI для управления кластером
+- Python + Locust (опционально) — для генерации нагрузки
 
 ## 1. Запуск кластера
 
 ```bash
+# Запустить локальный кластер Minikube на драйвере Docker
 minikube start --driver=docker
+# Включить metrics-server — источник метрик CPU/памяти для HPA
 minikube addons enable metrics-server
-kubectl get pods -n kube-system | grep metrics-server   # должен быть Running
+# Проверить, что metrics-server запущен (статус Running)
+kubectl get pods -n kube-system | grep metrics-server
 ```
 
 ## 2. Образ приложения
@@ -33,7 +36,9 @@ kubectl get pods -n kube-system | grep metrics-server   # должен быть 
 Вариант А — напрямую из GHCR (если registry доступен):
 
 ```bash
+# Скачать официальный образ из GitHub Container Registry
 docker pull ghcr.io/yandex-praktikum/scaletestapp:latest
+# Загрузить скачанный образ внутрь Minikube, чтобы кластер его видел
 minikube image load ghcr.io/yandex-praktikum/scaletestapp:latest
 ```
 
@@ -41,25 +46,35 @@ minikube image load ghcr.io/yandex-praktikum/scaletestapp:latest
 отклоняется без аутентификации):
 
 ```bash
+# Склонировать публичный репозиторий тестового приложения
 git clone https://github.com/yandex-praktikum/scaletestapp
+# Перейти в каталог с исходниками и Dockerfile
 cd scaletestapp
+# Собрать Docker-образ из исходников с локальным тегом
 docker build -t scaletestapp:v1 .
+# Присвоить образу официальное имя, которое указано в deployment.yaml
 docker tag scaletestapp:v1 ghcr.io/yandex-praktikum/scaletestapp:latest
+# Загрузить образ внутрь Minikube
 minikube image load ghcr.io/yandex-praktikum/scaletestapp:latest
 ```
 
 ## 3. Деплой
 
 ```bash
+# Создать Deployment (1 под с приложением, лимит памяти 30Mi)
 kubectl apply -f deployment.yaml
+# Создать Service (ClusterIP, порт 8080)
 kubectl apply -f service.yaml
+# Создать HPA (память 80%, реплики от 1 до 10)
 kubectl apply -f hpa.yaml
 ```
 
 Проверить, что всё поднялось:
 
 ```bash
+# Показать Deployment, поды, Service и HPA с меткой app=insuretech-app
 kubectl get deploy,pods,svc,hpa -l app=insuretech-app
+# Показать отдельно HPA: цели, min/max и текущее число реплик
 kubectl get hpa insuretech-app
 ```
 
@@ -68,14 +83,17 @@ kubectl get hpa insuretech-app
 ## 4. Проверка приложения
 
 ```bash
+# Пробросить порт 8080 Service на localhost:8080
 kubectl port-forward svc/insuretech-app 8080:8080
 ```
 
 В другом терминале:
 
 ```bash
-curl http://localhost:8080/          # Идентификатор пода: <имя пода>
-curl http://localhost:8080/metrics   # http_requests_total
+# Проверить корневой эндпоинт — вернёт идентификатор пода
+curl http://localhost:8080/
+# Проверить метрики Prometheus — содержит http_requests_total
+curl http://localhost:8080/metrics
 ```
 
 ## 5. Нагрузочное тестирование
@@ -83,8 +101,11 @@ curl http://localhost:8080/metrics   # http_requests_total
 ### Вариант А — Locust (по заданию)
 
 ```bash
+# Установить Locust (если ещё не установлен)
 pip install locust
+# Пробросить Service на localhost:8080 для доступа Locust
 kubectl port-forward svc/insuretech-app 8080:8080
+# Запустить Locust с веб-интерфейсом и указать адрес приложения
 locust -f locustfile.py --host http://localhost:8080
 ```
 
@@ -94,6 +115,7 @@ locust -f locustfile.py --host http://localhost:8080
 Без веб-интерфейса:
 
 ```bash
+# Headless-режим: 400 пользователей, +50 пользователей/с, длительность 5 минут
 locust -f locustfile.py --host http://localhost:8080 --headless -u 400 -r 50 -t 5m
 ```
 
@@ -109,7 +131,9 @@ locust -f locustfile.py --host http://localhost:8080 --headless -u 400 -r 50 -t 
 В отдельных терминалах:
 
 ```bash
+# Следить за HPA в реальном времени (цель / текущая утилизация / реплики)
 kubectl get hpa insuretech-app -w
+# Следить за подами приложения в реальном времени (видны новые поды при масштабировании)
 kubectl get pods -l app=insuretech-app -w
 ```
 
@@ -126,14 +150,16 @@ HPA требует средней утилизации ниже 40% (для `cei
 События HPA:
 
 ```bash
+# Показать подробности и события HPA, включая SuccessfulRescale
 kubectl describe hpa insuretech-app
 ```
 
 ## 7. Очистка
 
 ```bash
+# Удалить созданные HPA, Deployment и Service
 kubectl delete -f hpa.yaml -f deployment.yaml -f service.yaml
-# при необходимости
+# Остановить локальный кластер Minikube (при необходимости)
 minikube stop
 ```
 
