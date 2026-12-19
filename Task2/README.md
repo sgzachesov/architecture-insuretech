@@ -19,7 +19,7 @@
 - Docker — среда для запуска Minikube
 - Minikube — локальный кластер Kubernetes
 - kubectl — CLI для управления кластером
-- Python + Locust (опционально) — для генерации нагрузки
+- Python 3 + Locust (опционально) — для генерации нагрузки; Python должен быть настоящим (с python.org или winget), а не заглушкой Microsoft Store
 
 ## 1. Запуск кластера
 
@@ -107,12 +107,22 @@ curl http://localhost:8080/metrics
 ### Вариант А — Locust (по заданию)
 
 ```bash
-# Установить Locust (если ещё не установлен)
-pip install locust
+# Установить Locust (используйте python -m pip, если команда pip не находится)
+python -m pip install locust
 # Пробросить Service на localhost:8080 для доступа Locust
 kubectl port-forward svc/insuretech-app 8080:8080
 # Запустить Locust с веб-интерфейсом и указать адрес приложения
 locust -f locustfile.py --host http://localhost:8080
+```
+
+Если Python не установлен (ошибки `pip`, `python` не найдены), установите его и
+откройте новый терминал:
+
+```powershell
+# Windows: установить Python через winget (или взять установщик с python.org, отметив "Add python.exe to PATH")
+winget install --exact --id Python.Python.3.12
+# Проверить установку
+python --version
 ```
 
 Веб-интерфейс: `http://localhost:8089` — задать число пользователей (например, 400)
