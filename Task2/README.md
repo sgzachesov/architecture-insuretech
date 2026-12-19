@@ -65,6 +65,8 @@ minikube image load ghcr.io/yandex-praktikum/scaletestapp:latest
 ## 3. Деплой
 
 ```bash
+# Перейти в каталог Task2 с манифестами (из корня репозитория)
+cd Task2
 # Создать Deployment (1 под с приложением, лимит памяти 30Mi)
 kubectl apply -f deployment.yaml
 # Создать Service (ClusterIP, порт 8080)
