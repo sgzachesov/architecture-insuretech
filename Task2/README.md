@@ -163,6 +163,18 @@ kubectl delete -f hpa.yaml -f deployment.yaml -f service.yaml
 minikube stop
 ```
 
+Удалить склонированный репозиторий с исходниками (если он больше не нужен):
+
+```powershell
+# Windows PowerShell — удалить папку scaletestapp из домашнего каталога
+Remove-Item -Recurse -Force "$HOME\scaletestapp"
+```
+
+```bash
+# Linux / macOS / Git Bash
+rm -rf ~/scaletestapp
+```
+
 ## Примечание по `requests.memory`
 
 В задании задан лимит памяти `30Mi`; `requests.memory: 10Mi` подобрано так, чтобы
