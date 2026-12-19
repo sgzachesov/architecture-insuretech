@@ -25,7 +25,7 @@ minikube start --driver=docker
 # Включить metrics-server — источник метрик CPU/памяти для HPA
 minikube addons enable metrics-server
 # Проверить, что metrics-server запущен (статус Running)
-kubectl get pods -n kube-system | grep metrics-server
+kubectl get pods -n kube-system -l k8s-app=metrics-server
 ```
 
 ## 2. Образ приложения
@@ -87,7 +87,7 @@ kubectl get hpa insuretech-app
 kubectl port-forward svc/insuretech-app 8080:8080
 ```
 
-В другом терминале:
+В другом терминале (в Windows PowerShell используйте `curl.exe`, т.к. `curl` — алиас `Invoke-WebRequest`):
 
 ```bash
 # Проверить корневой эндпоинт — вернёт идентификатор пода
