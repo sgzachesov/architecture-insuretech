@@ -132,6 +132,12 @@ winget install --exact --id Python.Python.3.12
 python --version
 ```
 
+> Если после установки `python --version` выводит просто `Python` (или открывает Microsoft Store),
+> значит в PATH раньше стоит заглушка из `WindowsApps`. Откройте новый терминал; если не помогло —
+> отключите псевдонимы `python.exe` и `python3.exe` в «Параметры → Приложения → Дополнительные
+> параметры приложений → Псевдонимы выполнения приложений» либо вызывайте Python по полному пути:
+> `& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m pip install locust`.
+
 Запуск нагрузки. В первом терминале (из каталога `Task2`, держать открытым):
 
 ```powershell
