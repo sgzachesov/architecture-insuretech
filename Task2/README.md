@@ -1,8 +1,13 @@
 # Task2 · Динамическое масштабирование (HPA по памяти)
 
-> Все команды с манифестами выполняются из каталога `Task2`, где лежат `deployment.yaml`,
-> `service.yaml` и `hpa.yaml`. Если вы находитесь в корне репозитория, используйте пути
-> вида `Task2/deployment.yaml` или сначала выполните `cd Task2`.
+> Все команды ниже — сквозные: выполняйте их по порядку из каталога `Task2`.
+> Перейти в него из корня репозитория (если репозиторий лежит в другом месте —
+> подставьте свой путь):
+
+```powershell
+# Перейти в каталог Task2 с манифестами
+cd C:\Project\lern\ya-architecture\architecture-insuretech\Task2
+```
 
 ## Состав
 
@@ -23,7 +28,7 @@
 
 ## 1. Запуск кластера
 
-```bash
+```powershell
 # Запустить локальный кластер Minikube на драйвере Docker
 minikube start --driver=docker
 # Включить metrics-server — источник метрик CPU/памяти для HPA
@@ -36,10 +41,11 @@ kubectl get pods -n kube-system -l k8s-app=metrics-server
 
 Используется официальный образ `ghcr.io/yandex-praktikum/scaletestapp:latest`
 (приложение на Go: `GET /` — идентификатор пода, `GET /metrics` — метрики Prometheus).
+Выберите один из вариантов — А или Б.
 
 Вариант А — напрямую из GHCR (если registry доступен):
 
-```bash
+```powershell
 # Скачать официальный образ из GitHub Container Registry
 docker pull ghcr.io/yandex-praktikum/scaletestapp:latest
 # Загрузить скачанный образ внутрь Minikube, чтобы кластер его видел
@@ -47,11 +53,12 @@ minikube image load ghcr.io/yandex-praktikum/scaletestapp:latest
 ```
 
 Вариант Б — сборка из исходников (использовано в этой среде, т.к. pull из GHCR
-отклоняется без аутентификации):
+отклоняется без аутентификации). Клон создаётся в `Task2\scaletestapp`
+и игнорируется git:
 
-```bash
-# Склонировать публичный репозиторий тестового приложения
-git clone https://github.com/yandex-praktikum/scaletestapp
+```powershell
+# Склонировать публичный репозиторий тестового приложения в папку scaletestapp
+git clone https://github.com/yandex-praktikum/scaletestapp scaletestapp
 # Перейти в каталог с исходниками и Dockerfile
 cd scaletestapp
 # Собрать Docker-образ из исходников с локальным тегом
@@ -60,13 +67,13 @@ docker build -t scaletestapp:v1 .
 docker tag scaletestapp:v1 ghcr.io/yandex-praktikum/scaletestapp:latest
 # Загрузить образ внутрь Minikube
 minikube image load ghcr.io/yandex-praktikum/scaletestapp:latest
+# Вернуться обратно в каталог Task2
+cd ..
 ```
 
 ## 3. Деплой
 
-```bash
-# Перейти в каталог Task2 с манифестами (из корня репозитория)
-cd Task2
+```powershell
 # Создать Deployment (1 под с приложением, лимит памяти 30Mi)
 kubectl apply -f deployment.yaml
 # Создать Service (ClusterIP, порт 8080)
@@ -77,7 +84,7 @@ kubectl apply -f hpa.yaml
 
 Проверить, что всё поднялось:
 
-```bash
+```powershell
 # Показать Deployment, поды, Service и HPA с меткой app=insuretech-app
 kubectl get deploy,pods,svc,hpa -l app=insuretech-app
 # Показать отдельно HPA: цели, min/max и текущее число реплик
@@ -88,31 +95,31 @@ kubectl get hpa insuretech-app
 
 ## 4. Проверка приложения
 
-```bash
+В первом терминале (из каталога `Task2`, держать открытым):
+
+```powershell
 # Пробросить порт 8080 Service на localhost:8080
 kubectl port-forward svc/insuretech-app 8080:8080
 ```
 
-В другом терминале (в Windows PowerShell используйте `curl.exe`, т.к. `curl` — алиас `Invoke-WebRequest`):
+Во втором терминале (в Windows PowerShell используйте `curl.exe`, т.к. `curl` — алиас `Invoke-WebRequest`):
 
-```bash
+```powershell
 # Проверить корневой эндпоинт — вернёт идентификатор пода
-curl http://localhost:8080/
+curl.exe http://localhost:8080/
 # Проверить метрики Prometheus — содержит http_requests_total
-curl http://localhost:8080/metrics
+curl.exe http://localhost:8080/metrics
 ```
 
 ## 5. Нагрузочное тестирование
 
 ### Вариант А — Locust (по заданию)
 
-```bash
+Установка Locust (один раз):
+
+```powershell
 # Установить Locust (используйте python -m pip, если команда pip не находится)
 python -m pip install locust
-# Пробросить Service на localhost:8080 для доступа Locust
-kubectl port-forward svc/insuretech-app 8080:8080
-# Запустить Locust с веб-интерфейсом и указать адрес приложения
-locust -f locustfile.py --host http://localhost:8080
 ```
 
 Если Python не установлен (ошибки `pip`, `python` не найдены), установите его и
@@ -125,6 +132,22 @@ winget install --exact --id Python.Python.3.12
 python --version
 ```
 
+Запуск нагрузки. В первом терминале (из каталога `Task2`, держать открытым):
+
+```powershell
+# Пробросить Service на localhost:8080 для доступа Locust
+kubectl port-forward svc/insuretech-app 8080:8080
+```
+
+Во втором терминале (перейти в каталог `Task2` и держать открытым):
+
+```powershell
+# Перейти в каталог Task2 (из корня репозитория)
+cd C:\Project\lern\ya-architecture\architecture-insuretech\Task2
+# Запустить Locust с веб-интерфейсом и указать адрес приложения
+locust -f locustfile.py --host http://localhost:8080
+```
+
 Веб-интерфейс: `http://localhost:8089` — задать число пользователей (например, 400)
 и начать тест.
 
@@ -134,9 +157,9 @@ python --version
 > Если `locust` не запущен/не установлен или запущен с `--headless`, порт 8089
 > никто не слушает и браузер покажет «не найдено».
 
-Без веб-интерфейса:
+Без веб-интерфейса (вместо команды выше):
 
-```bash
+```powershell
 # Headless-режим: 400 пользователей, +50 пользователей/с, длительность 5 минут
 locust -f locustfile.py --host http://localhost:8080 --headless -u 400 -r 50 -t 5m
 ```
@@ -150,9 +173,9 @@ locust -f locustfile.py --host http://localhost:8080 --headless -u 400 -r 50 -t 
 
 ## 6. Наблюдение за масштабированием
 
-В отдельных терминалах:
+В отдельных терминалах (можно из любого каталога):
 
-```bash
+```powershell
 # Следить за HPA в реальном времени (цель / текущая утилизация / реплики)
 kubectl get hpa insuretech-app -w
 # Следить за подами приложения в реальном времени (видны новые поды при масштабировании)
@@ -171,30 +194,22 @@ HPA требует средней утилизации ниже 40% (для `cei
 
 События HPA:
 
-```bash
+```powershell
 # Показать подробности и события HPA, включая SuccessfulRescale
 kubectl describe hpa insuretech-app
 ```
 
 ## 7. Очистка
 
-```bash
+Из каталога `Task2`:
+
+```powershell
 # Удалить созданные HPA, Deployment и Service
 kubectl delete -f hpa.yaml -f deployment.yaml -f service.yaml
 # Остановить локальный кластер Minikube (при необходимости)
 minikube stop
-```
-
-Удалить склонированный репозиторий с исходниками (если он больше не нужен):
-
-```powershell
-# Windows PowerShell — удалить папку scaletestapp из домашнего каталога
-Remove-Item -Recurse -Force "$HOME\scaletestapp"
-```
-
-```bash
-# Linux / macOS / Git Bash
-rm -rf ~/scaletestapp
+# Удалить склонированный репозиторий с исходниками (если он больше не нужен)
+Remove-Item -Recurse -Force .\scaletestapp
 ```
 
 ## Примечание по `requests.memory`
