@@ -1,0 +1,30 @@
+# Версия API для Service (базовый ресурс v1)
+apiVersion: v1
+# Тип ресурса: Service — стабильный сетевой доступ к подам
+kind: Service
+# Метаданные объекта
+metadata:
+  # Имя Service (по нему работает DNS и port-forward)
+  name: insuretech-app
+  # Метки самого объекта Service
+  labels:
+    # Метка приложения
+    app: insuretech-app
+# Спецификация Service
+spec:
+  # Селектор: трафик пойдёт на поды с меткой app=insuretech-app
+  selector:
+    # Метка подов, которые обслуживает Service
+    app: insuretech-app
+  # Список пробрасываемых портов
+  ports:
+    # Порт, открытый на самом Service
+    - port: 8080
+      # Порт контейнера в поде, куда переадресуется трафик
+      targetPort: 8080
+      # Сетевой протокол
+      protocol: TCP
+      # Имя порта
+      name: http
+  # Тип Service: доступен только внутри кластера (ClusterIP)
+  type: ClusterIP

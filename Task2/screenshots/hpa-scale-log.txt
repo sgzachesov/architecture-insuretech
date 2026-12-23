@@ -1,0 +1,50 @@
+=== Task2: динамическое масштабирование (HPA по memory) — доказательства ===
+
+Конфигурация:
+  Deployment insuretech-app:
+    image: ghcr.io/yandex-praktikum/scaletestapp:latest (официальный scaletestapp)
+    replicas: 1
+    requests.memory: 10Mi
+    limits.memory: 30Mi
+  HorizontalPodAutoscaler insuretech-app (autoscaling/v2):
+    metric: memory, averageUtilization: 80%
+    minReplicas: 1, maxReplicas: 10
+  Нагрузка: GET / (concurrency 400), Job loadgen в кластере.
+
+--- Хронология (kubectl get hpa + число подов) ---
+
+15:09:14 | pods=1 | insuretech-app   Deployment/insuretech-app   memory: 17%/80%   1     10    1     42h
+15:09:30 | pods=1 | insuretech-app   Deployment/insuretech-app   memory: 17%/80%   1     10    1     42h
+15:09:45 | pods=1 | insuretech-app   Deployment/insuretech-app   memory: 88%/80%   1     10    1     42h
+15:10:00 | pods=1 | insuretech-app   Deployment/insuretech-app   memory: 88%/80%   1     10    1     42h
+15:10:16 | pods=1 | insuretech-app   Deployment/insuretech-app   memory: 88%/80%   1     10    1     42h
+15:10:31 | pods=2 | insuretech-app   Deployment/insuretech-app   memory: 92%/80%   1     10    1     42h   <-- HPA увеличил реплики 1 -> 2
+15:10:46 | pods=2 | insuretech-app   Deployment/insuretech-app   memory: 92%/80%   1     10    2     42h
+15:11:02 | pods=2 | insuretech-app   Deployment/insuretech-app   memory: 92%/80%   1     10    2     42h
+15:11:17 | pods=2 | insuretech-app   Deployment/insuretech-app   memory: 92%/80%   1     10    2     42h
+15:11:32 | pods=2 | insuretech-app   Deployment/insuretech-app   memory: 84%/80%   1     10    2     42h
+15:12:02 | pods=2 | insuretech-app   Deployment/insuretech-app   memory: 84%/80%   1     10    2     42h
+15:13:03 | pods=2 | insuretech-app   Deployment/insuretech-app   memory: 85%/80%   1     10    2     42h
+15:14:04 | pods=2 | insuretech-app   Deployment/insuretech-app   memory: 83%/80%   1     10    2     42h
+15:17:34 | pods=2 | insuretech-app   Deployment/insuretech-app   memory: 62%/80%   1     10    2     42h   <-- нагрузка снята
+15:19:21 | pods=2 | insuretech-app   Deployment/insuretech-app   memory: 53%/80%   1     10    2     42h
+15:22:25 | pods=2 | insuretech-app   Deployment/insuretech-app   memory: 49%/80%   1     10    2     42h
+
+--- События HPA (kubectl describe hpa insuretech-app) ---
+
+  Normal  SuccessfulRescale  15m  horizontal-pod-autoscaler  New size: 2; reason: memory resource utilization (percentage of request) above target
+
+--- Итоговое состояние ---
+
+$ kubectl get hpa insuretech-app
+NAME             REFERENCE                   TARGETS           MINPODS   MAXPODS   REPLICAS   AGE
+insuretech-app   Deployment/insuretech-app   memory: 49%/80%   1         10        2          42h
+
+$ kubectl get deploy insuretech-app -o wide
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                         SELECTOR
+insuretech-app   2/2     2            2           42h   app          ghcr.io/yandex-praktikum/scaletestapp:latest   app=insuretech-app
+
+$ kubectl get pods -l app=insuretech-app -o wide
+NAME                              READY   STATUS    RESTARTS   AGE   IP               NODE       NOMINATED NODE   READINESS GATES
+insuretech-app-7cbf88bb84-hspxx   1/1     Running   0          15m   10.244.120.107   minikube   <none>           <none>
+insuretech-app-7cbf88bb84-pgwrp   1/1     Running   0          19m   10.244.120.105   minikube   <none>           <none>
