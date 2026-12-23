@@ -182,10 +182,10 @@
           <mxGeometry relative="1" as="geometry"></mxGeometry>
         </mxCell>
         <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;dashed=1;strokeColor=#2E7D32;exitX=0.000;exitY=0.500;entryX=0.000;entryY=0.455;" edge="1" parent="1" source="coredb" target="pg2">
-          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="720" y="955" /><mxPoint x="720" y="1800" /></Array></mxGeometry>
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="680" y="955" /><mxPoint x="680" y="1800" /></Array></mxGeometry>
         </mxCell>
         <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;dashed=1;strokeColor=#2E7D32;exitX=0.000;exitY=0.941;entryX=0.000;entryY=0.545;" edge="1" parent="1" source="coredb" target="obj2">
-          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="700" y="1030" /><mxPoint x="700" y="1720" /><mxPoint x="1230" y="1720" /><mxPoint x="1230" y="1810" /></Array></mxGeometry>
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="700" y="1030" /><mxPoint x="700" y="1720" /><mxPoint x="1182" y="1720" /><mxPoint x="1182" y="1812" /></Array></mxGeometry>
         </mxCell>
         <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;dashed=1;strokeColor=#D32F2F;exitX=0.000;exitY=0.696;entryX=0.000;entryY=0.500;" edge="1" parent="1" source="dns" target="alb2">
           <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="290" y="230" /><mxPoint x="290" y="1585" /></Array></mxGeometry>
