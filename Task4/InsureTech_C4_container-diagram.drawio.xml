@@ -25,13 +25,10 @@
           </mxCell>
         </object>
         <object placeholders="1" c4Type="Relationship" c4Technology="REST" c4Description="1. Получения тарифов&#xa;2. Создание заявок на страховки" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;&lt;/div&gt;" id="uZ0quFO-MIEIE11IO5jD-5">
-          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;" parent="1" source="uZ0quFO-MIEIE11IO5jD-4" target="uZ0quFO-MIEIE11IO5jD-3" edge="1">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;labelBorderColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" parent="1" source="uZ0quFO-MIEIE11IO5jD-4" target="uZ0quFO-MIEIE11IO5jD-3" edge="1">
             <mxGeometry width="240" relative="1" as="geometry">
-              <mxPoint x="550" y="290" as="sourcePoint" />
-              <mxPoint x="790" y="290" as="targetPoint" />
-              <Array as="points">
-                <mxPoint x="610" y="160" />
-              </Array>
+              <mxPoint x="670" y="320" as="sourcePoint" />
+              <mxPoint x="670" y="430" as="targetPoint" />
             </mxGeometry>
           </mxCell>
         </object>
@@ -209,56 +206,55 @@
           </mxCell>
         </object>
                 <object placeholders="1" c4Type="Relationship" c4Technology="Event Streaming" c4Description="Публикация обновлений каталога продуктов и тарифов" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;&lt;/div&gt;" id="edge-product-catalog-published">
-          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="uZ0quFO-MIEIE11IO5jD-16" target="event-streaming-kafka-1">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;labelBorderColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="uZ0quFO-MIEIE11IO5jD-16" target="event-streaming-kafka-1">
             <mxGeometry width="240" relative="1" as="geometry">
               <mxPoint x="1180" y="550" as="sourcePoint" />
-              <mxPoint x="1020" y="710" as="targetPoint" />
-              <mxPoint x="-110" y="10" as="offset" />
+              <mxPoint x="900" y="650" as="targetPoint" />
+              <mxPoint x="-110" y="0" as="offset" />
               <Array as="points">
-                <mxPoint x="1180" y="590" />
-                <mxPoint x="960" y="590" />
-                <mxPoint x="960" y="710" />
-                <mxPoint x="1020" y="710" />
+              <mxPoint x="1180" y="600" />
+              <mxPoint x="900" y="600" />
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
         <object placeholders="1" c4Type="Relationship" c4Technology="Event Streaming" c4Description="Подписка на обновления каталога (локальная реплика)" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;&lt;/div&gt;" id="edge-product-catalog-core-sub">
-          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="event-streaming-kafka-1" target="uZ0quFO-MIEIE11IO5jD-3" edge="1">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;labelBorderColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" parent="1" source="event-streaming-kafka-1" target="uZ0quFO-MIEIE11IO5jD-3" edge="1">
             <mxGeometry width="240" relative="1" as="geometry">
-              <mxPoint x="780" y="710" as="sourcePoint" />
+              <mxPoint x="900" y="770" as="sourcePoint" />
               <mxPoint x="730" y="520" as="targetPoint" />
-              <mxPoint x="-110" y="-10" as="offset" />
+              <mxPoint x="0" y="-130" as="offset" />
               <Array as="points">
-                <mxPoint x="750" y="710" />
-                <mxPoint x="750" y="520" />
+              <mxPoint x="900" y="820" />
+              <mxPoint x="750" y="820" />
+              <mxPoint x="750" y="520" />
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
         <object placeholders="1" c4Type="Relationship" c4Technology="Event Streaming (Transactional Outbox)" c4Description="События об оформленных страховках" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;&lt;/div&gt;" id="edge-policy-events-outbox">
-          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.75;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="uZ0quFO-MIEIE11IO5jD-3" target="event-streaming-kafka-1" edge="1">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;labelBorderColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.4167;entryDx=0;entryDy=0;" parent="1" source="uZ0quFO-MIEIE11IO5jD-3" target="event-streaming-kafka-1" edge="1">
             <mxGeometry width="240" relative="1" as="geometry">
               <mxPoint x="670" y="550" as="sourcePoint" />
-              <mxPoint x="900" y="650" as="targetPoint" />
-              <mxPoint x="10" y="-10" as="offset" />
+              <mxPoint x="780" y="700" as="targetPoint" />
+              <mxPoint x="0" y="0" as="offset" />
               <Array as="points">
-                <mxPoint x="670" y="600" />
-                <mxPoint x="900" y="600" />
+              <mxPoint x="670" y="620" />
+              <mxPoint x="740" y="620" />
+              <mxPoint x="740" y="700" />
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
         <object placeholders="1" c4Type="Relationship" c4Technology="Event Streaming" c4Description="Каталог продуктов и тарифов, оформленные страховки" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;&lt;/div&gt;" id="edge-catalog-policies-settlement-sub">
-          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="event-streaming-kafka-1" target="uZ0quFO-MIEIE11IO5jD-19" edge="1">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;labelBorderColor=#ffffff;exitX=1;exitY=0.9167;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" parent="1" source="event-streaming-kafka-1" target="uZ0quFO-MIEIE11IO5jD-19" edge="1">
             <mxGeometry width="240" relative="1" as="geometry">
-              <mxPoint x="900" y="770" as="sourcePoint" />
-              <mxPoint x="1060" y="730" as="targetPoint" />
-              <mxPoint y="20" as="offset" />
+              <mxPoint x="1020" y="760" as="sourcePoint" />
+              <mxPoint x="1120" y="790" as="targetPoint" />
+              <mxPoint x="10" y="0" as="offset" />
               <Array as="points">
-                <mxPoint x="900" y="830" />
-                <mxPoint x="1040" y="830" />
-                <mxPoint x="1040" y="730" />
+              <mxPoint x="1020" y="830" />
+              <mxPoint x="1120" y="830" />
               </Array>
             </mxGeometry>
           </mxCell>
@@ -274,16 +270,16 @@
           </mxCell>
         </object>
         <object placeholders="1" c4Type="Relationship" c4Technology="REST" c4Description="Создание заявки на ОСАГО (202 Accepted)" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;&lt;/div&gt;" id="edge-core-osago-create">
-          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="uZ0quFO-MIEIE11IO5jD-3" target="osago-aggregator">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;labelBorderColor=#ffffff;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="uZ0quFO-MIEIE11IO5jD-3" target="osago-aggregator">
             <mxGeometry width="240" relative="1" as="geometry">
               <mxPoint x="730" y="460" as="sourcePoint" />
               <mxPoint x="1320" y="460" as="targetPoint" />
-              <mxPoint x="0" y="-10" as="offset" />
+              <mxPoint x="0" y="-20" as="offset" />
               <Array as="points">
-                <mxPoint x="1040" y="460" />
-                <mxPoint x="1040" y="400" />
-                <mxPoint x="1290" y="400" />
-                <mxPoint x="1290" y="460" />
+              <mxPoint x="1040" y="460" />
+              <mxPoint x="1040" y="390" />
+              <mxPoint x="1310" y="390" />
+              <mxPoint x="1310" y="460" />
               </Array>
             </mxGeometry>
           </mxCell>
@@ -298,56 +294,54 @@
           </mxCell>
         </object>
         <object placeholders="1" c4Type="Relationship" c4Technology="REST" c4Description="Создание заявки ОСАГО и polling предложений (до 60 с)" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;&lt;/div&gt;" id="edge-osago-insurers">
-          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="osago-aggregator" target="uZ0quFO-MIEIE11IO5jD-11">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;labelBorderColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="osago-aggregator" target="uZ0quFO-MIEIE11IO5jD-11">
             <mxGeometry width="240" relative="1" as="geometry">
               <mxPoint x="1570" y="490" as="sourcePoint" />
               <mxPoint x="1620" y="570" as="targetPoint" />
-              <mxPoint x="40" y="-30" as="offset" />
+              <mxPoint x="0" y="-150" as="offset" />
               <Array as="points">
-                <mxPoint x="1595" y="490" />
-                <mxPoint x="1595" y="570" />
+              <mxPoint x="1595" y="490" />
+              <mxPoint x="1595" y="570" />
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
         <object placeholders="1" c4Type="Relationship" c4Technology="Event Streaming" c4Description="События предложений/ошибок/таймаутов ОСАГО по заявке" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;&lt;/div&gt;" id="edge-osago-kafka-offers">
-          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="osago-aggregator" target="event-streaming-kafka-1">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;labelBorderColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="osago-aggregator" target="event-streaming-kafka-1">
             <mxGeometry width="240" relative="1" as="geometry">
-              <mxPoint x="1320" y="520" as="sourcePoint" />
-              <mxPoint x="1020" y="680" as="targetPoint" />
-              <mxPoint x="-40" y="20" as="offset" />
+              <mxPoint x="1445" y="550" as="sourcePoint" />
+              <mxPoint x="1020" y="710" as="targetPoint" />
+              <mxPoint x="0" y="0" as="offset" />
               <Array as="points">
-                <mxPoint x="1280" y="520" />
-                <mxPoint x="1280" y="590" />
-                <mxPoint x="1050" y="590" />
-                <mxPoint x="1050" y="680" />
-                <mxPoint x="1020" y="680" />
+              <mxPoint x="1445" y="620" />
+              <mxPoint x="1040" y="620" />
+              <mxPoint x="1040" y="710" />
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
         <object placeholders="1" c4Type="Relationship" c4Technology="Event Streaming" c4Description="Предложения ОСАГО по заявке (для push в Web)" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;&lt;/div&gt;" id="edge-kafka-core-osago-offers">
-          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.9;entryDx=0;entryDy=0;" edge="1" parent="1" source="event-streaming-kafka-1" target="uZ0quFO-MIEIE11IO5jD-3">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;labelBorderColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.9;entryDx=0;entryDy=0;" edge="1" parent="1" source="event-streaming-kafka-1" target="uZ0quFO-MIEIE11IO5jD-3">
             <mxGeometry width="240" relative="1" as="geometry">
-              <mxPoint x="840" y="650" as="sourcePoint" />
+              <mxPoint x="900" y="650" as="sourcePoint" />
               <mxPoint x="730" y="538" as="targetPoint" />
-              <mxPoint x="-20" y="-15" as="offset" />
+              <mxPoint x="0" y="0" as="offset" />
               <Array as="points">
-                <mxPoint x="840" y="630" />
-                <mxPoint x="760" y="630" />
-                <mxPoint x="760" y="538" />
+              <mxPoint x="900" y="570" />
+              <mxPoint x="760" y="570" />
+              <mxPoint x="760" y="538" />
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
         <object placeholders="1" c4Type="Relationship" c4Technology="SSE (HTTP)" c4Description="Поток предложений ОСАГО по мере поступления" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;&lt;/div&gt;" id="edge-web-core-sse">
-          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="uZ0quFO-MIEIE11IO5jD-4" target="uZ0quFO-MIEIE11IO5jD-3">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;labelBorderColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="uZ0quFO-MIEIE11IO5jD-4" target="uZ0quFO-MIEIE11IO5jD-3">
             <mxGeometry width="240" relative="1" as="geometry">
               <mxPoint x="550" y="320" as="sourcePoint" />
               <mxPoint x="550" y="430" as="targetPoint" />
-              <mxPoint x="-90" y="0" as="offset" />
+              <mxPoint x="-110" y="0" as="offset" />
               <Array as="points">
-                <mxPoint x="550" y="375" />
+              <mxPoint x="550" y="375" />
               </Array>
             </mxGeometry>
           </mxCell>
@@ -359,7 +353,7 @@
         </object>
         <object placeholders="1" label="[Timeout] [Retry] [CB]" id="note-core-osago">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontSize=10;align=center;verticalAlign=middle;arcSize=20;" vertex="1" parent="1">
-            <mxGeometry x="1080" y="360" width="145" height="28" as="geometry" />
+            <mxGeometry x="" y="330" width="145" height="28" as="geometry" />
           </mxCell>
         </object>
         <object placeholders="1" label="[Timeout 60s] [Retry]&#xa;[CB per insurer] [RL outbound]" id="note-osago-insurers">
@@ -369,7 +363,7 @@
         </object>
         <object placeholders="1" label="SSE: server -&gt; client&#xa;ответы СК сразу по мере поступления" id="note-sse">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=10;align=center;verticalAlign=middle;arcSize=20;" vertex="1" parent="1">
-            <mxGeometry x="300" y="360" width="190" height="38" as="geometry" />
+            <mxGeometry x="" y="410" width="190" height="38" as="geometry" />
           </mxCell>
         </object>
         <object placeholders="1" label="Несколько экземпляров: state в БД/Kafka,&#xa;SSE sticky session, polling lock (SKIP LOCKED)" id="note-multi">
